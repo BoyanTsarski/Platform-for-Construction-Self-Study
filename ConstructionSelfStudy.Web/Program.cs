@@ -1,4 +1,5 @@
 using ConstructionSelfStudy.Data;
+using ConstructionSelfStudy.Web.Infrastructure;
 using ConstructionSelfStudy.Data.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +34,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+await AdminSeeder.SeedAsync(app.Services, app.Configuration);
 
 if (!app.Environment.IsDevelopment())
 {
