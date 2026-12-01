@@ -1,5 +1,25 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model ConstructionSelfStudy.Data.Models.Category
 @{
+    ViewData["Title"] = "Изтриване на категория";
+    bool hasCourses = ViewBag.HasCourses == true;
+}
+
+<h1>Изтриване на категория</h1>
+
+@if (hasCourses)
+{
+    <div class="alert alert-warning">
+        Категорията <strong>@Model.Name</strong> съдържа курсове и не може да бъде изтрита.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+}
+else
+{
+    <p>Сигурен ли си, че искаш да изтриеш категорията <strong>@Model.Name</strong>?</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">Изтрий</button>
+        <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+    </form>
 }
