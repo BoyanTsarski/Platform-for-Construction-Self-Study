@@ -3,6 +3,7 @@ using ConstructionSelfStudy.Web.Infrastructure;
 using ConstructionSelfStudy.Data.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using ConstructionSelfStudy.Services.Categories;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -32,6 +33,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 var app = builder.Build();
 await AdminSeeder.SeedAsync(app.Services, app.Configuration);
