@@ -36,7 +36,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 var app = builder.Build();
-await AdminSeeder.SeedAsync(app.Services, app.Configuration);
+await UserSeeder.SeedAsync(app.Services, app.Configuration);
 
 if (!app.Environment.IsDevelopment())
 {
