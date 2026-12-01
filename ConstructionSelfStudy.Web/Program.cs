@@ -2,6 +2,7 @@ using ConstructionSelfStudy.Data;
 using ConstructionSelfStudy.Web.Infrastructure;
 using ConstructionSelfStudy.Data.Models;
 using Microsoft.AspNetCore.Identity;
+using ConstructionSelfStudy.Services.Courses;
 using Microsoft.EntityFrameworkCore;
 using ConstructionSelfStudy.Services.Categories;
 
@@ -34,6 +35,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<ICourseService, CourseService>();
 
 var app = builder.Build();
 await UserSeeder.SeedAsync(app.Services, app.Configuration);
