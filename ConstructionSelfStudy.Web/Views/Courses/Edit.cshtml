@@ -1,0 +1,21 @@
+﻿@model CourseFormModel
+@{
+    ViewData["Title"] = "Редактиране на курс";
+}
+
+<h1>Редактиране на курс</h1>
+
+<div class="alert alert-info">
+    След редакция одобреният курс става отново чернова и трябва да бъде изпратен за одобрение.
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_CourseFormFields" model="Model" />
+    <button type="submit" class="btn btn-primary">Запази</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

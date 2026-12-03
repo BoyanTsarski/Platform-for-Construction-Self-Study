@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Курсове за одобрение";
+}
+
+<h1>Курсове за одобрение</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Няма курсове, които чакат одобрение.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Заглавие</th>
+                <th>Автор</th>
+                <th>Категория</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td>@course.Title</td>
+                    <td>@course.Author.FullName</td>
+                    <td>@course.Category.Name</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@course.Id" class="btn btn-sm btn-outline-primary">Виж</a>
+                        <form asp-action="Approve" asp-route-id="@course.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Одобри</button>
+                        </form>
+                        <form asp-action="Reject" asp-route-id="@course.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Откажи</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

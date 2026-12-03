@@ -1,0 +1,14 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "Изтриване на курс";
+}
+
+<h1>Изтриване на курс</h1>
+
+<p>Сигурен ли си, че искаш да изтриеш курса <strong>@Model.Title</strong>? Всички уроци в него също ще бъдат изтрити.</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Изтрий</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Отказ</a>
+</form>
