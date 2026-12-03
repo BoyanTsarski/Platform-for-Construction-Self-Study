@@ -2,6 +2,10 @@
 @{
     ViewData["Title"] = Model.Title;
     bool canManage = ViewBag.CanManage == true;
+    var completedIds = (HashSet<int>)ViewBag.CompletedIds;
+    int total = Model.Lessons.Count;
+    int done = Model.Lessons.Count(l => completedIds.Contains(l.Id));
+    int percent = total == 0 ? 0 : done * 100 / total;
 }
 
 @if (TempData["Success"] != null)
@@ -37,18 +41,39 @@
     </div>
 }
 
-<h3>Уроци</h3>
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h3 class="mb-0">Уроци</h3>
+    @if (canManage)
+    {
+        <a asp-controller="Lessons" asp-action="Create" asp-route-courseId="@Model.Id" class="btn btn-primary btn-sm">Добави урок</a>
+    }
+</div>
 
-@if (!Model.Lessons.Any())
+@if (User.Identity?.IsAuthenticated == true && total > 0)
+{
+    <p class="mb-1">Прогрес: @done от @total урока</p>
+    <div class="progress mb-3" style="height: 20px;">
+        <div class="progress-bar bg-success" style="width: @percent%">@percent%</div>
+    </div>
+}
+
+@if (total == 0)
 {
     <p class="text-muted">Курсът все още няма уроци.</p>
 }
 else
 {
-    <ol class="list-group list-group-numbered">
+    <div class="list-group">
         @foreach (var lesson in Model.Lessons)
         {
-            <li class="list-group-item">@lesson.Title</li>
+            <a asp-controller="Lessons" asp-action="Details" asp-route-id="@lesson.Id"
+               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <span>@lesson.Order. @lesson.Title</span>
+                @if (completedIds.Contains(lesson.Id))
+                {
+                    <span class="badge bg-success">Завършен ✓</span>
+                }
+            </a>
         }
-    </ol>
+    </div>
 }

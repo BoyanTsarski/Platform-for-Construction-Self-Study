@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using ConstructionSelfStudy.Services.Courses;
 using Microsoft.EntityFrameworkCore;
 using ConstructionSelfStudy.Services.Categories;
+using ConstructionSelfStudy.Services.Lessons;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -36,6 +37,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICourseService, CourseService>();
+builder.Services.AddScoped<ILessonService, LessonService>();
 
 var app = builder.Build();
 await UserSeeder.SeedAsync(app.Services, app.Configuration);

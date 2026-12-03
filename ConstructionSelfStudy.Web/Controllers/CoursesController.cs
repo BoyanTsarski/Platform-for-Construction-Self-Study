@@ -6,6 +6,7 @@ using ConstructionSelfStudy.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using ConstructionSelfStudy.Services.Lessons;
 
 namespace ConstructionSelfStudy.Web.Controllers
 {
@@ -13,11 +14,13 @@ namespace ConstructionSelfStudy.Web.Controllers
     {
         private readonly ICourseService _courseService;
         private readonly ICategoryService _categoryService;
+        private readonly ILessonService _lessonService;
 
-        public CoursesController(ICourseService courseService, ICategoryService categoryService)
+        public CoursesController(ICourseService courseService, ICategoryService categoryService, ILessonService lessonService)
         {
             _courseService = courseService;
             _categoryService = categoryService;
+            _lessonService = lessonService;
         }
 
         private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -32,7 +35,6 @@ namespace ConstructionSelfStudy.Web.Controllers
             ViewBag.SelectedCategoryId = categoryId;
             return View(await _courseService.GetApprovedAsync(categoryId));
         }
-
         [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
@@ -43,6 +45,10 @@ namespace ConstructionSelfStudy.Web.Controllers
                 return NotFound();
 
             ViewBag.CanManage = CanManage(course);
+            ViewBag.CompletedIds = CurrentUserId != null
+                ? await _lessonService.GetCompletedLessonIdsAsync(CurrentUserId, id)
+                : new HashSet<int>();
+
             return View(course);
         }
 
