@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Курсове";
+    var categories = (IEnumerable<Category>)ViewBag.Categories;
+    int? selectedId = ViewBag.SelectedCategoryId;
+}
+
+<h1>Курсове</h1>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-auto">
+        <select name="categoryId" class="form-select">
+            <option value="">Всички категории</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c.Id" selected="@(c.Id == selectedId)">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Филтрирай</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Все още няма одобрени курсове.</p>
+}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var course in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@course.Title</h5>
+                    <p class="card-text text-muted small">
+                        @course.Category.Name · @DisplayHelper.DifficultyName(course.Difficulty)
+                    </p>
+                    <p class="card-text">
+                        @(course.Description.Length > 120 ? course.Description.Substring(0, 120) + "..." : course.Description)
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a asp-action="Details" asp-route-id="@course.Id" class="btn btn-primary btn-sm">Виж курса</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

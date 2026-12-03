@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Моите курсове";
+}
+
+<h1>Моите курсове</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Нов курс</a>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Още нямаш създадени курсове.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Заглавие</th>
+                <th>Категория</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td>@course.Title</td>
+                    <td>@course.Category.Name</td>
+                    <td><span class="badge @DisplayHelper.StatusBadge(course.Status)">@DisplayHelper.StatusName(course.Status)</span></td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@course.Id" class="btn btn-sm btn-outline-primary">Виж</a>
+                        <a asp-action="Edit" asp-route-id="@course.Id" class="btn btn-sm btn-outline-secondary">Редактирай</a>
+                        <a asp-action="Delete" asp-route-id="@course.Id" class="btn btn-sm btn-outline-danger">Изтрий</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
