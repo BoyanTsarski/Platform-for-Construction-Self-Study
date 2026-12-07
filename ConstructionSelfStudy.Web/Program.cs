@@ -41,6 +41,7 @@ builder.Services.AddScoped<ILessonService, LessonService>();
 
 var app = builder.Build();
 await UserSeeder.SeedAsync(app.Services, app.Configuration);
+await DemoDataSeeder.SeedAsync(app.Services, app.Configuration);
 
 if (!app.Environment.IsDevelopment())
 {
