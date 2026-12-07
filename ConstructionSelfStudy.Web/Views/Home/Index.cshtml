@@ -1,8 +1,88 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Начало";
+    var latestCourses = (IEnumerable<Course>)ViewBag.LatestCourses;
+    var categories = (IEnumerable<Category>)ViewBag.Categories;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-5 mb-5 bg-light rounded-3 text-center">
+    <h1 class="display-5 fw-bold">Строителен самоучител</h1>
+    <p class="lead col-lg-8 mx-auto">
+        Научи основите на строителството и ремонта стъпка по стъпка – от подготовката на основата
+        до последния слой боя. Практически уроци, списъци с материали и инструменти и проследяване на напредъка.
+    </p>
+    <a asp-controller="Courses" asp-action="Index" class="btn btn-primary btn-lg me-2">Разгледай курсовете</a>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary btn-lg">Регистрирай се</a>
+    }
+</div>
+
+<h2 class="mb-4 text-center">Как работи</h2>
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h1 class="text-primary">1</h1>
+                <h5 class="card-title">Избери курс</h5>
+                <p class="card-text">Разгледай курсовете по категории и ниво на трудност.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h1 class="text-primary">2</h1>
+                <h5 class="card-title">Следвай уроците</h5>
+                <p class="card-text">Всеки урок съдържа инструкции и нужните материали и инструменти.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h1 class="text-primary">3</h1>
+                <h5 class="card-title">Следи прогреса си</h5>
+                <p class="card-text">Отбелязвай завършените уроци и виж колко ти остава до края на курса.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-4">Нови курсове</h2>
+@if (!latestCourses.Any())
+{
+    <p class="text-muted">Все още няма публикувани курсове.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+        @foreach (var course in latestCourses)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@course.Title</h5>
+                        <p class="card-text text-muted small">
+                            @course.Category.Name · @DisplayHelper.DifficultyName(course.Difficulty)
+                        </p>
+                        <p class="card-text">
+                            @(course.Description.Length > 100 ? course.Description.Substring(0, 100) + "..." : course.Description)
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id" class="btn btn-primary btn-sm">Виж курса</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<h2 class="mb-3">Категории</h2>
+<div class="mb-5">
+    @foreach (var category in categories)
+    {
+        <a asp-controller="Courses" asp-action="Index" asp-route-categoryId="@category.Id"
+           class="btn btn-outline-primary me-2 mb-2">@category.Name</a>
+    }
 </div>

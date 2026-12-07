@@ -1,24 +1,33 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+using ConstructionSelfStudy.Services.Categories;
+using ConstructionSelfStudy.Services.Courses;
 using ConstructionSelfStudy.Web.Models;
+using Microsoft.AspNetCore.Mvc;
 
-namespace ConstructionSelfStudy.Web.Controllers;
-
-public class HomeController : Controller
+namespace ConstructionSelfStudy.Web.Controllers
 {
-    public IActionResult Index()
+    public class HomeController : Controller
     {
-        return View();
-    }
+        private readonly ICourseService _courseService;
+        private readonly ICategoryService _categoryService;
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+        public HomeController(ICourseService courseService, ICategoryService categoryService)
+        {
+            _courseService = courseService;
+            _categoryService = categoryService;
+        }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        public async Task<IActionResult> Index()
+        {
+            ViewBag.LatestCourses = (await _courseService.GetApprovedAsync()).Take(3);
+            ViewBag.Categories = await _categoryService.GetAllAsync();
+            return View();
+        }
+
+        public IActionResult Privacy() => View();
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+            => View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
