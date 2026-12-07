@@ -1,0 +1,25 @@
+﻿@model LessonFormModel
+@{
+    ViewData["Title"] = "Редактиране на урок";
+}
+
+<h1>Редактиране на урок</h1>
+<p class="text-muted">Курс: @Model.CourseTitle</p>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_LessonFormFields" model="Model" />
+
+    <div class="mb-3" style="max-width: 200px;">
+        <label asp-for="Order" class="form-label"></label>
+        <input asp-for="Order" class="form-control" />
+        <span asp-validation-for="Order" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Запази</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

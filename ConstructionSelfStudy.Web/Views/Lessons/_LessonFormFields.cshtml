@@ -1,0 +1,30 @@
+﻿@model LessonFormModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="CourseId" />
+<input type="hidden" asp-for="CourseTitle" />
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Content" class="form-label"></label>
+    <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+    <span asp-validation-for="Content" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="MaterialsNeeded" class="form-label"></label>
+        <textarea asp-for="MaterialsNeeded" class="form-control" rows="3" placeholder="напр. тухли, цимент, пясък"></textarea>
+        <span asp-validation-for="MaterialsNeeded" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ToolsNeeded" class="form-label"></label>
+        <textarea asp-for="ToolsNeeded" class="form-control" rows="3" placeholder="напр. мистрия, нивелир, кофа"></textarea>
+        <span asp-validation-for="ToolsNeeded" class="text-danger"></span>
+    </div>
+</div>
