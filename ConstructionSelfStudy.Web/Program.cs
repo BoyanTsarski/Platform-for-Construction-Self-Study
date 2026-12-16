@@ -1,3 +1,5 @@
+using System.Globalization;
+using ConstructionSelfStudy.Services.Calculators;
 using ConstructionSelfStudy.Data;
 using ConstructionSelfStudy.Web.Infrastructure;
 using ConstructionSelfStudy.Data.Models;
@@ -8,6 +10,8 @@ using ConstructionSelfStudy.Services.Categories;
 using ConstructionSelfStudy.Services.Lessons;
 
 var builder = WebApplication.CreateBuilder(args);
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -38,6 +42,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<ILessonService, LessonService>();
+builder.Services.AddScoped<IMaterialCalculator, MaterialCalculator>();
 
 var app = builder.Build();
 await UserSeeder.SeedAsync(app.Services, app.Configuration);
