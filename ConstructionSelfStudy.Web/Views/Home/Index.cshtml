@@ -4,51 +4,56 @@
     var categories = (IEnumerable<Category>)ViewBag.Categories;
 }
 
-<div class="p-5 mb-5 bg-light rounded-3 text-center">
-    <h1 class="display-5 fw-bold">Строителен самоучител</h1>
-    <p class="lead col-lg-8 mx-auto">
-        Научи основите на строителството и ремонта стъпка по стъпка – от подготовката на основата
-        до последния слой боя. Практически уроци, списъци с материали и инструменти и проследяване на напредъка.
-    </p>
-    <a asp-controller="Courses" asp-action="Index" class="btn btn-primary btn-lg me-2">Разгледай курсовете</a>
-    @if (User.Identity?.IsAuthenticated != true)
-    {
-        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary btn-lg">Регистрирай се</a>
-    }
-</div>
+<section class="hero">
+    <div class="col-lg-8">
+        <h1 class="mb-3">Строй сам. <span class="accent">Стъпка по стъпка.</span></h1>
+        <p class="lead mb-4">
+            Научи основите на строителството и ремонта – от подготовката на основата до последния слой боя.
+            Практически уроци, списъци с материали и инструменти и проследяване на напредъка.
+        </p>
+        <a asp-controller="Courses" asp-action="Index" class="btn btn-accent btn-lg me-2 mb-2">Разгледай курсовете</a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg mb-2">Регистрирай се</a>
+        }
+    </div>
+</section>
 
-<h2 class="mb-4 text-center">Как работи</h2>
-<div class="row text-center mb-5">
-    <div class="col-md-4 mb-3">
-        <div class="card h-100">
+<h2 class="section-title mb-4">Как работи</h2>
+<div class="row text-center mb-5 g-4">
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
             <div class="card-body">
-                <h1 class="text-primary">1</h1>
+                <div class="step-number">1</div>
                 <h5 class="card-title">Избери курс</h5>
-                <p class="card-text">Разгледай курсовете по категории и ниво на трудност.</p>
+                <p class="card-text text-muted">Разгледай курсовете по категории и ниво на трудност.</p>
             </div>
         </div>
     </div>
-    <div class="col-md-4 mb-3">
-        <div class="card h-100">
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
             <div class="card-body">
-                <h1 class="text-primary">2</h1>
+                <div class="step-number">2</div>
                 <h5 class="card-title">Следвай уроците</h5>
-                <p class="card-text">Всеки урок съдържа инструкции и нужните материали и инструменти.</p>
+                <p class="card-text text-muted">Всеки урок съдържа инструкции и нужните материали и инструменти.</p>
             </div>
         </div>
     </div>
-    <div class="col-md-4 mb-3">
-        <div class="card h-100">
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
             <div class="card-body">
-                <h1 class="text-primary">3</h1>
+                <div class="step-number">3</div>
                 <h5 class="card-title">Следи прогреса си</h5>
-                <p class="card-text">Отбелязвай завършените уроци и виж колко ти остава до края на курса.</p>
+                <p class="card-text text-muted">Отбелязвай завършените уроци и виж колко ти остава до края на курса.</p>
             </div>
         </div>
     </div>
 </div>
 
-<h2 class="mb-4">Нови курсове</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="section-title mb-0">Нови курсове</h2>
+    <a asp-controller="Courses" asp-action="Index" class="fw-semibold">Всички курсове →</a>
+</div>
 @if (!latestCourses.Any())
 {
     <p class="text-muted">Все още няма публикувани курсове.</p>
@@ -61,10 +66,9 @@ else
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
+                        <span class="badge rounded-pill text-bg-light border mb-2">@course.Category.Name</span>
                         <h5 class="card-title">@course.Title</h5>
-                        <p class="card-text text-muted small">
-                            @course.Category.Name · @DisplayHelper.DifficultyName(course.Difficulty)
-                        </p>
+                        <p class="small text-muted mb-2">@DisplayHelper.DifficultyName(course.Difficulty)</p>
                         <p class="card-text">
                             @(course.Description.Length > 100 ? course.Description.Substring(0, 100) + "..." : course.Description)
                         </p>
@@ -78,8 +82,8 @@ else
     </div>
 }
 
-<h2 class="mb-3">Категории</h2>
-<div class="mb-5">
+<h2 class="section-title mb-3">Категории</h2>
+<div class="mb-4">
     @foreach (var category in categories)
     {
         <a asp-controller="Courses" asp-action="Index" asp-route-categoryId="@category.Id"
