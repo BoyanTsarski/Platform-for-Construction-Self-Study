@@ -14,7 +14,7 @@
 - ASP.NET Core Identity (роли и оторизация)
 - HTML5, CSS3, JavaScript, Bootstrap
 - xUnit (тестове)
-- Git и GitHub
+
 
 ## Структура на решението
 - `ConstructionSelfStudy.Web` - MVC слой (контролери, изгледи)
